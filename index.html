@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>5-Second Test · Benefits</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Nunito+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <style>
+      :root {
+        --green: #58a963;
+        --green-2: #9dcea3;
+        --green-soft: #eaf7eb;
+        --blue: #2199d5;
+        --blue-soft: #dff2fb;
+        --red: #ee3a3f;
+        --red-soft: #ffe3e4;
+        --ink: #151515;
+        --muted: #6d6d6d;
+        --faint: #b8b8b8;
+        --line: #dedede;
+        --panel: #ffffff;
+        --surface: #f2f2f2;
+        --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        --radius: 18px;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: var(--ink);
+        background: #343434;
+        font-family: "Nunito Sans", Arial, sans-serif;
+      }
+
+      button { border: 0; font: inherit; cursor: pointer; }
+
+      /* ── Stages ── */
+      .stage { display: none; }
+      .stage.active { display: flex; }
+
+      /* Stage 1 – Intro */
+      #stageIntro {
+        min-height: 100vh;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 32px 20px;
+      }
+      .intro-card {
+        width: min(100%, 420px);
+        padding: 36px 32px;
+        border-radius: 22px;
+        background: rgba(255,255,255,0.08);
+        border: 1px solid rgba(255,255,255,0.15);
+        color: #fff;
+      }
+      .intro-card h1 {
+        margin: 0 0 10px;
+        font-family: "Nunito", "Nunito Sans", Arial, sans-serif;
+        font-size: 26px;
+        font-weight: 900;
+      }
+      .intro-card .subtitle {
+        margin: 0 0 26px;
+        color: #ccc;
+        font-size: 15px;
+        line-height: 1.5;
+      }
+      .steps-list {
+        list-style: none;
+        margin: 0 0 28px;
+        padding: 0;
+        display: grid;
+        gap: 14px;
+      }
+      .steps-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        font-size: 15px;
+        color: #e8e8e8;
+        line-height: 1.4;
+      }
+      .step-num {
+        flex-shrink: 0;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: var(--green-2);
+        color: #111;
+        display: grid;
+        place-items: center;
+        font-size: 13px;
+        font-weight: 800;
+      }
+      .start-btn {
+        width: 100%;
+        min-height: 52px;
+        border-radius: 12px;
+        background: var(--green-2);
+        color: #0a0a0a;
+        font-size: 15px;
+        font-weight: 800;
+      }
+
+      /* Stage 2 – Test */
+      #stageTest {
+        min-height: 100vh;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 24px 20px;
+        gap: 18px;
+      }
+      .countdown-bar {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .countdown-ring {
+        flex-shrink: 0;
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        background: #fff;
+        color: #111;
+        display: grid;
+        place-items: center;
+        font-family: "Nunito", sans-serif;
+        font-size: 26px;
+        font-weight: 900;
+      }
+      .countdown-label { color: #ccc; font-size: 14px; }
+
+      /* Phone */
+      .phone {
+        width: min(100%, 390px);
+        height: 844px;
+        position: relative;
+        overflow: hidden;
+        background: var(--surface);
+        border-radius: 32px;
+        box-shadow: 0 28px 80px rgba(0,0,0,0.42);
+        border: 8px solid #111;
+      }
+
+      .screen {
+        height: 100%;
+        overflow: auto;
+        scrollbar-width: none;
+        background: var(--surface);
+      }
+      .screen::-webkit-scrollbar { display: none; }
+
+      /* App chrome */
+      .hero {
+        height: 214px;
+        position: relative;
+        padding: 22px 20px;
+        color: #fff;
+        background: linear-gradient(145deg, #78bf7e 0%, #58a963 52%, #4f9f59 100%);
+        overflow: hidden;
+      }
+      .back {
+        width: 42px; height: 42px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.22);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-size: 28px;
+        line-height: 1;
+        position: relative;
+        z-index: 1;
+      }
+      .back i { color: currentColor; font-size: 18px; }
+      .hero-title {
+        position: absolute;
+        left: 20px; bottom: 28px;
+        margin: 0;
+        font-family: "Nunito","Nunito Sans",Arial,sans-serif;
+        font-size: 26px; font-weight: 900; line-height: 1;
+      }
+      .content {
+        margin-top: -26px;
+        padding: 0 14px 26px;
+        position: relative;
+        z-index: 2;
+      }
+      .content::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto;
+        height: 36px;
+        background: var(--surface);
+        border-radius: 18px 18px 0 0;
+        z-index: -1;
+      }
+      .section-label {
+        margin: 14px 0 7px 2px;
+        color: #4a4a4a;
+        font-size: 15px; font-weight: 800;
+      }
+      .benefit-card {
+        width: 100%; min-height: 82px;
+        display: grid;
+        grid-template-columns: 40px minmax(0,1fr) auto;
+        column-gap: 9px; row-gap: 8px;
+        align-items: start;
+        padding: 14px 13px; margin: 10px 0;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        text-align: left;
+        transition: transform 160ms ease, box-shadow 160ms ease;
+      }
+      .benefit-card:active { transform: scale(0.985); }
+      .benefit-card.dim { color: #b7b7b7; box-shadow: none; }
+      .benefit-card.disabled { color: #b9b9b9; box-shadow: none; }
+      .benefit-card.error { align-items: center; min-height: 86px; }
+      .icon { width: 32px; height: 32px; border-radius: 12px; display: grid; place-items: center; font-size: 19px; color: #050505; }
+      .icon i { color: #050505; line-height: 1; }
+      .icon.round { border-radius: 50%; background: #f0f0f0; }
+      .dim .icon { color: #bdbdbd; }
+      .disabled .icon, .disabled .icon i, .disabled .benefit-title, .disabled .meta { color: #b9b9b9; }
+      .disabled .pill { color: #b9b9b9; background: #f0f0f0; }
+      .benefit-title { margin: 0 0 4px; font-family: "Nunito Sans",Arial,sans-serif; font-size: 16px; font-weight: 700; line-height: 1.08; }
+      .meta { margin: 0; color: var(--muted); font-family: "Nunito Sans",Arial,sans-serif; font-size: 14px; line-height: 1.25; }
+      .pill { display: inline-flex; align-items: center; min-height: 23px; padding: 3px 8px; border-radius: 999px; font-family: "Nunito Sans",Arial,sans-serif; font-size: 13px; font-weight: 400; white-space: nowrap; }
+      .pill i { margin-right: 5px; color: currentColor; font-size: 12px; }
+      .pill.green { color: #3d953f; background: var(--green-soft); }
+      .pill.blue { color: #167fb6; background: var(--blue-soft); }
+      .pill.red { color: #cf1f28; background: var(--red-soft); }
+      .count { color: var(--green); align-self: center; font-size: 19px; font-weight: 800; line-height: 1; white-space: nowrap; }
+      .count strong { font-family: "Nunito","Nunito Sans",Arial,sans-serif; font-size: 27px; font-weight: 900; }
+      .count.muted { color: #737373; }
+      .quota { grid-column: 2/4; margin-top: 12px; }
+      .quota-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 8px 0; border-top: 1px solid var(--line); color: #6b6b6b; font-family: "Nunito Sans",Arial,sans-serif; font-size: 15px; }
+      .quota-row strong { color: var(--green); }
+      .progress { grid-column: 2/4; margin-top: 13px; }
+      .bar { height: 5px; overflow: hidden; border-radius: 999px; background: #dedede; }
+      .bar span { display: block; width: 92%; height: 100%; background: var(--green-2); }
+      .dots { grid-column: 1/4; display: grid; grid-template-columns: repeat(10,1fr); gap: 4px; margin-top: 9px; width: 100%; min-width: 0; }
+      .dot-wrap { display: grid; gap: 2px; justify-items: center; color: #9b9b9b; font-family: "Nunito Sans",Arial,sans-serif; font-size: 11px; }
+      .dot { width: 22px; height: 22px; border-radius: 50%; background: var(--green-2); border: 1px solid #83bd8a; }
+      .dot.used { border-color: #e5e5e5; background: repeating-linear-gradient(-45deg,#f8f8f8 0 6px,#ededed 6px 10px); }
+
+      /* Sheet */
+      .sheet-scrim { position: absolute; inset: 0; display: none; align-items: flex-end; background: rgba(0,0,0,0.56); z-index: 10; }
+      .sheet-scrim.show { display: flex; }
+      .sheet { width: 100%; max-height: 82%; overflow: auto; padding: 10px 18px 22px; background: #fff; border-radius: 18px 18px 0 0; animation: rise 190ms ease; }
+      @keyframes rise { from { transform: translateY(24px); opacity: 0.6; } to { transform: translateY(0); opacity: 1; } }
+      .handle { width: 42px; height: 4px; margin: 0 auto 28px; border-radius: 99px; background: #727272; }
+      .sheet h2 { margin: 0 0 8px; text-align: center; font-family: "Nunito","Nunito Sans",Arial,sans-serif; font-size: 23px; font-weight: 900; line-height: 1.05; }
+      .sheet p { margin: 0 auto 18px; color: var(--muted); font-family: "Nunito Sans",Arial,sans-serif; font-size: 14px; line-height: 1.35; text-align: center; }
+      .sheet-list { display: grid; gap: 10px; }
+      .sheet-item { display: grid; grid-template-columns: 34px 1fr auto; gap: 10px; align-items: center; width: 100%; padding: 12px; border-radius: 14px; background: #f4f4f4; text-align: left; }
+      .sheet-item.selected { outline: 2px solid var(--ink); background: #fff; }
+      .sheet-item .name { display: block; font-size: 14px; font-weight: 800; }
+      .sheet-item .sub { color: #666; font-family: "Nunito Sans",Arial,sans-serif; font-size: 12px; }
+      .primary, .secondary, .danger { width: 100%; min-height: 48px; margin-top: 12px; border-radius: 9px; font-size: 14px; font-weight: 800; }
+      .primary { background: var(--green-2); color: #0a0a0a; }
+      .secondary { background: #fff; border: 1px solid #cfcfcf; color: #0a0a0a; }
+      .danger { background: var(--red); color: #fff; }
+
+      /* History view */
+      .history-view, .detail-view { position: absolute; inset: 0; display: none; overflow: auto; background: var(--surface); z-index: 8; }
+      .history-view.show, .detail-view.show { display: block; }
+      .topbar { height: 76px; display: flex; align-items: center; gap: 12px; padding: 16px; background: #fff; }
+      .topbar .back { background: #f2f2f2; color: #000; }
+      .topbar h1 { margin: 0; font-family: "Nunito","Nunito Sans",Arial,sans-serif; font-size: 18px; font-weight: 900; }
+      .plain-content { padding: 10px 14px 26px; }
+      .period-title { margin: 14px 4px 8px; color: #555; font-size: 14px; font-weight: 800; }
+      .history-item { display: grid; grid-template-columns: 38px 1fr auto; gap: 10px; align-items: center; min-height: 62px; padding: 10px; margin: 7px 0; border-radius: 14px; background: #fff; }
+      .strike { text-decoration: line-through; }
+      .detail-card { padding: 16px; margin: 12px 0; border-radius: var(--radius); background: #fff; border: 1px solid var(--line); }
+
+      .hidden-after-test { filter: blur(10px); opacity: 0.25; pointer-events: none; transition: filter 0.4s ease, opacity 0.4s ease; }
+
+      /* Stage 3 – Questions */
+      #stageQuestions {
+        min-height: 100vh;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 32px 20px;
+      }
+      .questions-card {
+        width: min(100%, 460px);
+        padding: 36px 32px;
+        border-radius: 22px;
+        background: rgba(255,255,255,0.08);
+        border: 1px solid rgba(255,255,255,0.15);
+        color: #fff;
+      }
+      .questions-card h2 {
+        margin: 0 0 6px;
+        font-family: "Nunito","Nunito Sans",Arial,sans-serif;
+        font-size: 22px; font-weight: 900;
+      }
+      .qs-sub { margin: 0 0 22px; color: #bbb; font-size: 14px; line-height: 1.5; }
+      .qs-list { list-style: none; margin: 0 0 4px; padding: 0; }
+      .qs-list li {
+        display: flex;
+        gap: 10px;
+        padding: 13px 0;
+        border-top: 1px solid rgba(255,255,255,0.13);
+        font-size: 15px; color: #e8e8e8; line-height: 1.4;
+      }
+      .qs-list li:last-child { border-bottom: 1px solid rgba(255,255,255,0.13); }
+      .qs-num { color: var(--green-2); font-weight: 800; flex-shrink: 0; }
+      .form-btn {
+        display: block;
+        width: 100%;
+        min-height: 52px;
+        margin-top: 24px;
+        border-radius: 12px;
+        background: var(--green-2);
+        color: #0a0a0a;
+        font-size: 15px; font-weight: 800;
+        text-align: center;
+        text-decoration: none;
+        line-height: 52px;
+        transition: opacity 0.15s;
+      }
+      .form-btn:hover { opacity: 0.85; }
+
+      @media (max-width: 500px) {
+        .phone { height: 760px; }
+        .intro-card, .questions-card { padding: 28px 20px; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- ── STAGE 1: Intro ── -->
+    <div id="stageIntro" class="stage active">
+      <div class="intro-card">
+        <h1>5-Second Test</h1>
+        <p class="subtitle">In this short test, you'll see a screen for 5 seconds and share your first impressions. Your response is anonymous and there are no right or wrong answers.</p>
+        <p class="subtitle" style="margin-bottom:26px;">Your honest reaction helps me understand what feels clear, useful, or confusing.</p>
+        <p class="subtitle" style="margin-bottom:26px;color:#fff;font-style:italic;">Agos</p>
+        <p style="margin:0 0 14px;color:#aaa;font-size:13px;font-weight:800;letter-spacing:0.04em;text-transform:uppercase;">How it works</p>
+        <ol class="steps-list">
+          <li><span class="step-num">1</span><span>You'll see a screen for 5 seconds.</span></li>
+          <li><span class="step-num">2</span><span>The screen blurs automatically, don't scroll, just look.</span></li>
+          <li><span class="step-num">3</span><span>Answer 4 short questions in the form that opens after.</span></li>
+        </ol>
+        <button id="btnStart" class="start-btn" type="button">Start the test</button>
+      </div>
+    </div>
+
+    <!-- ── STAGE 2: Test ── -->
+    <div id="stageTest" class="stage">
+      <div class="countdown-bar">
+        <div id="timer" class="countdown-ring">5</div>
+        <span class="countdown-label">Look at the screen — it blurs in a moment</span>
+      </div>
+      <section class="phone" aria-label="Mobile prototype">
+        <div id="appScreen" class="screen">
+          <header class="hero">
+            <button class="back" type="button" aria-label="Back"><i class="fa-solid fa-arrow-left"></i></button>
+            <h1 class="hero-title">Benefits</h1>
+          </header>
+
+          <div class="content">
+            <button class="benefit-card" type="button" data-sheet="guest">
+              <span class="icon"><i class="fa-solid fa-ticket"></i></span>
+              <span>
+                <h2 class="benefit-title">Guest tickets</h2>
+                <span class="pill green">Valid until Friday, July 31</span>
+              </span>
+              <span class="count"><strong>6</strong> left</span>
+              <span class="dots" aria-hidden="true">
+                <span class="dot-wrap"><span class="dot used"></span><span>1</span></span>
+                <span class="dot-wrap"><span class="dot used"></span><span>2</span></span>
+                <span class="dot-wrap"><span class="dot used"></span><span>3</span></span>
+                <span class="dot-wrap"><span class="dot used"></span><span>4</span></span>
+                <span class="dot-wrap"><span class="dot"></span><span>5</span></span>
+                <span class="dot-wrap"><span class="dot"></span><span>6</span></span>
+                <span class="dot-wrap"><span class="dot"></span><span>7</span></span>
+                <span class="dot-wrap"><span class="dot"></span><span>8</span></span>
+                <span class="dot-wrap"><span class="dot"></span><span>9</span></span>
+                <span class="dot-wrap"><span class="dot"></span><span>10</span></span>
+              </span>
+            </button>
+
+            <button class="benefit-card" type="button" data-sheet="drink">
+              <span class="icon"><i class="fa-solid fa-bottle-water"></i></span>
+              <span>
+                <h2 class="benefit-title">1 Free drink per day</h2>
+                <span class="pill green">Valid until tomorrow</span>
+              </span>
+              <span class="count"><strong>2</strong> left</span>
+            </button>
+
+            <button class="benefit-card" type="button" data-sheet="cooldown">
+              <span class="icon"><i class="fa-solid fa-person-running"></i></span>
+              <span>
+                <h2 class="benefit-title">Spinning class · On cooldown</h2>
+                <span class="pill blue"><i class="fa-solid fa-lock"></i>Unlocks today in 08 h 26 min</span>
+              </span>
+              <span class="count muted"><strong>2</strong> left</span>
+            </button>
+
+            <h2 class="section-label">Back tomorrow</h2>
+            <button class="benefit-card disabled" type="button" data-sheet="unavailable">
+              <span class="icon"><i class="fa-solid fa-dumbbell"></i></span>
+              <span>
+                <h2 class="benefit-title">Pilates Class</h2>
+                <span class="pill green">Available again tomorrow</span>
+                <p class="meta">1/1 used</p>
+              </span>
+            </button>
+
+            <h2 class="section-label">Back next week</h2>
+            <button class="benefit-card dim" type="button" data-sheet="unavailable">
+              <span class="icon"><i class="fa-solid fa-bottle-water"></i></span>
+              <span>
+                <h2 class="benefit-title">Energy drink</h2>
+                <p class="meta">Available again tomorrow</p>
+                <p class="meta">1/1 used</p>
+              </span>
+            </button>
+
+            <h2 class="section-label">Expired</h2>
+            <button class="benefit-card dim" type="button" data-sheet="expired">
+              <span class="icon"><i class="fa-solid fa-utensils"></i></span>
+              <span>
+                <h2 class="benefit-title">1 snack</h2>
+                <p class="meta">One time benefit · Expired on May 12, 2026</p>
+                <p class="meta">1/1 used</p>
+              </span>
+            </button>
+
+            <button class="benefit-card error" type="button" id="retryBenefit">
+              <span class="icon round"><i class="fa-solid fa-circle-exclamation"></i></span>
+              <span>
+                <h2 class="benefit-title">We couldn't load this benefit</h2>
+                <p class="meta">Tap to try again</p>
+              </span>
+            </button>
+          </div><!-- end .content -->
+
+          <section id="historyView" class="history-view" aria-label="Benefit history">
+            <div class="topbar">
+              <button class="back" type="button" data-close-view><i class="fa-solid fa-arrow-left"></i></button>
+              <h1>Benefits</h1>
+            </div>
+            <div class="plain-content">
+              <h2 class="benefit-title" style="margin:4px 4px 14px;">History</h2>
+              <h3 class="period-title">April</h3>
+              <div class="history-item">
+                <span class="icon round"><i class="fa-solid fa-rotate-left"></i></span>
+                <span><b>Class booking</b><br><span class="pill red">Refunded</span></span>
+                <span><b class="strike">-1 ticket</b><br><span class="meta">19 Apr, 12:34</span></span>
+              </div>
+              <div class="history-item">
+                <span class="icon round"><i class="fa-solid fa-person-circle-plus"></i></span>
+                <span><b>Guest visit</b><br><span class="pill green">Used</span></span>
+                <span><b>-1 ticket</b><br><span class="meta">20 Apr, 12:34</span></span>
+              </div>
+              <div class="history-item">
+                <span class="icon round"><i class="fa-solid fa-calendar-days"></i></span>
+                <span><b>Class booking</b><br><span class="pill green">Used</span></span>
+                <span><b>-1 ticket</b><br><span class="meta">20 Apr, 12:34</span></span>
+              </div>
+              <h3 class="period-title">01-01-2026 → 31-01-2026 · 2 left</h3>
+              <div class="history-item">
+                <span class="icon round"><i class="fa-solid fa-person-circle-plus"></i></span>
+                <span><b>Guest visit</b><br><span class="pill green">Used</span></span>
+                <span><b>-1 ticket</b><br><span class="meta">20 Jan, 12:34</span></span>
+              </div>
+              <div class="history-item">
+                <span class="icon round"><i class="fa-solid fa-person-circle-plus"></i></span>
+                <span><b>Guest visit</b><br><span class="pill green">Used</span></span>
+                <span><b>-1 ticket</b><br><span class="meta">20 Jan, 12:34</span></span>
+              </div>
+            </div>
+          </section>
+
+          <div id="sheetScrim" class="sheet-scrim">
+            <div class="sheet" role="dialog" aria-modal="true">
+              <div class="handle"></div>
+              <div id="sheetContent"></div>
+            </div>
+          </div>
+        </div><!-- end #appScreen -->
+      </section><!-- end .phone -->
+    </div><!-- end #stageTest -->
+
+    <!-- ── STAGE 3: Questions ── -->
+    <div id="stageQuestions" class="stage">
+      <div class="questions-card">
+        <h2>Time's up!</h2>
+        <p class="qs-sub">Now answer 4 short questions about what you just saw. Takes about a minute.</p>
+        <a
+          href="https://forms.office.com/Pages/ResponsePage.aspx?id=hgVyMED7xUutucwCuvGQSZqwGq9ZP55Hr0pCQlKjB8lURVFGSTI5S1ZFVEhPT1dNTUJFVkRLWjFWNi4u"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="form-btn"
+        >Open the questions form →</a>
+      </div>
+    </div>
+
+    <script>
+      const stageIntro     = document.querySelector("#stageIntro");
+      const stageTest      = document.querySelector("#stageTest");
+      const stageQuestions = document.querySelector("#stageQuestions");
+      const sheetScrim     = document.querySelector("#sheetScrim");
+      const sheetContent   = document.querySelector("#sheetContent");
+      const appScreen      = document.querySelector("#appScreen");
+      const timer          = document.querySelector("#timer");
+
+      function showStage(el) {
+        [stageIntro, stageTest, stageQuestions].forEach(s => s.classList.remove("active"));
+        el.classList.add("active");
+        window.scrollTo(0, 0);
+      }
+
+      // Start button
+      document.querySelector("#btnStart").addEventListener("click", () => {
+        showStage(stageTest);
+        appScreen.scrollTop = 0;
+        appScreen.classList.remove("hidden-after-test");
+        let left = 5;
+        timer.textContent = left;
+        const interval = setInterval(() => {
+          left -= 1;
+          timer.textContent = left;
+          if (left === 0) {
+            clearInterval(interval);
+            appScreen.classList.add("hidden-after-test");
+            setTimeout(() => showStage(stageQuestions), 600);
+          }
+        }, 1000);
+      });
+
+      // Sheets
+      const sheets = {
+        guest: `
+          <h2>Guest tickets</h2>
+          <p>6 of 10 tickets are left. Valid until Friday, July 31.</p>
+          <div class="sheet-list">
+            <button class="sheet-item selected" type="button"><span class="icon round"><i class="fa-solid fa-ticket"></i></span><span><span class="name">Guest ticket balance</span><span class="sub">4 used · 6 left</span></span><span class="pill green">Active</span></button>
+            <button class="sheet-item" type="button" data-open-history><span class="icon round"><i class="fa-solid fa-rotate-left"></i></span><span><span class="name">View ticket history</span><span class="sub">Used and refunded tickets</span></span><span class="icon"><i class="fa-solid fa-chevron-right"></i></span></button>
+            <button class="sheet-item" type="button" data-sheet="buy"><span class="icon round"><i class="fa-solid fa-plus"></i></span><span><span class="name">Buy additional tickets</span><span class="sub">Contact or purchase if available</span></span><span class="icon"><i class="fa-solid fa-chevron-right"></i></span></button>
+          </div>
+          <button class="primary" type="button" data-close-sheet>Done</button>
+        `,
+        drink: `
+          <h2>Free drink</h2>
+          <p>You have 2 drinks left. This benefit refreshes tomorrow.</p>
+          <button class="primary" type="button" data-close-sheet>Use benefit</button>
+          <button class="secondary" type="button" data-close-sheet>Close</button>
+        `,
+        sauna: `
+          <h2>Sauna access</h2>
+          <p>99 accesses left. 1101 of 1200 have been used in the current allowance.</p>
+          <button class="primary" type="button" data-close-sheet>Use sauna access</button>
+          <button class="secondary" type="button" data-close-sheet>Close</button>
+        `,
+        cooldown: `
+          <h2>Available later today</h2>
+          <p>Spinning class unlocks today in 8 hours and 26 minutes.</p>
+          <button class="secondary" type="button" data-close-sheet>Close</button>
+        `,
+        unavailable: `
+          <h2>Not available yet</h2>
+          <p>This benefit has already been used for the current period.</p>
+          <button class="secondary" type="button" data-close-sheet>Close</button>
+        `,
+        expired: `
+          <h2>Expired benefit</h2>
+          <p>This one-time benefit expired on May 12, 2026.</p>
+          <button class="secondary" type="button" data-close-sheet>Close</button>
+        `,
+        buy: `
+          <h2>Buy guest tickets</h2>
+          <p>Select how many additional tickets you want to purchase.</p>
+          <div class="sheet-list">
+            <button class="sheet-item selected" type="button"><span class="icon round"><i class="fa-solid fa-ticket"></i></span><span><span class="name">5 guest tickets</span><span class="sub">Valid for this membership period</span></span><b>150 kr.</b></button>
+            <button class="sheet-item" type="button"><span class="icon round"><i class="fa-solid fa-ticket"></i></span><span><span class="name">10 guest tickets</span><span class="sub">Valid for this membership period</span></span><b>250 kr.</b></button>
+          </div>
+          <button class="primary" type="button" data-sheet="success">Continue</button>
+          <button class="secondary" type="button" data-close-sheet>Cancel</button>
+        `,
+        success: `
+          <h2>Tickets added</h2>
+          <p>Your guest tickets are ready to use.</p>
+          <button class="primary" type="button" data-close-sheet>Done</button>
+        `
+      };
+
+      function openSheet(name) {
+        sheetContent.innerHTML = sheets[name] || sheets.guest;
+        sheetScrim.classList.add("show");
+      }
+      function closeSheet() {
+        sheetScrim.classList.remove("show");
+      }
+
+      document.addEventListener("click", (event) => {
+        const sheetButton = event.target.closest("[data-sheet]");
+        const viewButton  = event.target.closest("[data-view]");
+        if (sheetButton) openSheet(sheetButton.dataset.sheet);
+        if (viewButton) {
+          if (viewButton.dataset.view === "history") document.querySelector("#historyView").classList.add("show");
+          closeSheet();
+        }
+        if (event.target.closest("[data-open-history]")) {
+          document.querySelector("#historyView").classList.add("show");
+          closeSheet();
+        }
+        if (event.target.closest("[data-close-sheet]")) closeSheet();
+        if (event.target.closest("[data-close-view]")) {
+          document.querySelectorAll(".history-view, .detail-view").forEach(v => v.classList.remove("show"));
+        }
+      });
+
+      sheetScrim.addEventListener("click", (e) => { if (e.target === sheetScrim) closeSheet(); });
+
+      document.querySelector("#retryBenefit").addEventListener("click", (event) => {
+        const card = event.currentTarget;
+        card.innerHTML = `<span></span><span style="grid-column:1/4;text-align:center;padding:18px 0;"><span class="icon round" style="margin:auto;animation:spin 900ms linear infinite;"><i class="fa-solid fa-spinner"></i></span></span>`;
+        setTimeout(() => {
+          card.innerHTML = `
+            <span class="icon"><i class="fa-solid fa-mug-hot"></i></span>
+            <span>
+              <h2 class="benefit-title">Coffee upgrade</h2>
+              <span class="pill green">Valid until Sunday</span>
+            </span>
+            <span class="count"><strong>1</strong> left</span>
+          `;
+          card.dataset.sheet = "drink";
+        }, 900);
+      });
+
+      const style = document.createElement("style");
+      style.textContent = "@keyframes spin { to { transform: rotate(360deg); } }";
+      document.head.append(style);
+    </script>
+  </body>
+</html>
